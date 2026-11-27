@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import org.springframework.context.annotation.Configuration;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @Configuration
 @OpenAPIDefinition(info = @Info(title = "Gourmet & Co. API", version = "v1"))
