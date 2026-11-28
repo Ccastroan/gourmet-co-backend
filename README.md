@@ -34,5 +34,11 @@ La base se llama `gourmet-co`. La colección `productos` necesita un índice ún
 - Swagger: http://localhost:8081/swagger-ui.html
 
 ## Pendientes
-- Pruebas automáticas del backend
+## Pruebas
+4 pruebas con JUnit y Mockito sobre las reglas de pedidos. No necesitan MongoDB; solo hay que definir `JAVA_HOME`.
+
+    ./mvnw test
+
+## Pendientes
+- Ampliar las pruebas a productos, autenticación y permisos
 - Publicación en un servidor
