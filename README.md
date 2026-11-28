@@ -33,7 +33,6 @@ La base se llama `gourmet-co`. La colección `productos` necesita un índice ún
 - API: http://localhost:8081/api/v1/productos
 - Swagger: http://localhost:8081/swagger-ui.html
 
-## Pendientes
 ## Pruebas
 4 pruebas con JUnit y Mockito sobre las reglas de pedidos. No necesitan MongoDB; solo hay que definir `JAVA_HOME`.
 
