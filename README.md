@@ -12,6 +12,7 @@ Frontend: https://github.com/Ccastroan/gourmet-co
 
 ## Funciones
 - Registro e inicio de sesión
+- Renovación del token (sesión de 8 horas como máximo)
 - Roles: ADMIN, VENDEDOR y CLIENTE
 - CRUD de productos (escritura solo para ADMIN)
 - Creación de pedidos (CLIENTE y ADMIN)
@@ -34,10 +35,10 @@ La base se llama `gourmet-co`. La colección `productos` necesita un índice ún
 - Swagger: http://localhost:8081/swagger-ui.html
 
 ## Pruebas
-4 pruebas con JUnit y Mockito sobre las reglas de pedidos. No necesitan MongoDB; solo hay que definir `JAVA_HOME`.
+11 pruebas con JUnit: 4 unitarias de las reglas de pedidos y 7 de integración de la API, la seguridad y el JWT. El acceso a usuarios se simula, así que no necesitan MongoDB; solo hay que definir `JAVA_HOME`.
 
     ./mvnw test
 
 ## Pendientes
-- Ampliar las pruebas a productos, autenticación y permisos
+- Pruebas de integración con una base de datos real
 - Publicación en un servidor

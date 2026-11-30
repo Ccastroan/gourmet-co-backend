@@ -3,6 +3,7 @@ package cl.duoc.catalogo.service;
 import cl.duoc.catalogo.model.Usuario;
 import cl.duoc.catalogo.repository.RepositorioUsuarios;
 import cl.duoc.catalogo.security.JwtService;
+import io.jsonwebtoken.Claims;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -53,6 +54,22 @@ public class AuthService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Correo o contraseña incorrectos."));
         return respuesta(usuario);
+    }
+
+    // Entrega un token nuevo a partir de uno que todavía es válido.
+    public AuthResponse renovar(String token) {
+        Claims datos = jwt.leer(token);
+        long inicio = jwt.inicioSesion(datos);
+        if (!jwt.puedeRenovar(inicio)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                    "La sesión llegó a su duración máxima. Inicia sesión otra vez.");
+        }
+        // Se vuelve a leer la cuenta: si se eliminó o cambió de rol, se respeta.
+        Usuario usuario = usuarios.findByEmail(datos.getSubject())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "La cuenta ya no existe."));
+        return new AuthResponse(jwt.generar(usuario, inicio),
+                usuario.getNombre(), usuario.getEmail(), usuario.getRol());
     }
 
     private AuthResponse respuesta(Usuario u) {

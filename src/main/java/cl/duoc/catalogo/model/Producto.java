@@ -19,19 +19,20 @@ import org.springframework.data.mongodb.core.mapping.FieldType;
 @Document(collection = "productos")
 public class Producto {
     @Id
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private ObjectId _id;
 
     @Schema(description = "Identificador del producto", example = "1")
     @Field("id")
     private int id;
 
-    @Schema(description = "Nombre que se muestra en el catálogo", example = "Zapatillas")
+    @Schema(description = "Nombre que se muestra en el catálogo", example = "Café Huila en grano")
     private String nombre;
 
-    @Schema(description = "URL de la imagen del producto", example = "https://example.com/zapatillas.webp")
+    @Schema(description = "URL de la imagen del producto", example = "/img/prod-cafe.jpg")
     private String imagen;
 
-    @Schema(description = "Precio en pesos chilenos (CLP)", example = "3490.50")
+    @Schema(description = "Precio en pesos chilenos (CLP)", example = "9990")
     @Field(targetType = FieldType.DECIMAL128)
     private BigDecimal precio;
 

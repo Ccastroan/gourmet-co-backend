@@ -27,7 +27,6 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 @RestController
 @RequestMapping("/api/v1/productos")
 @Tag(name = "Productos", description = "Catálogo de productos")
-@SecurityRequirement(name = "bearerAuth")
 public class ProductosController {
     private final ProductosService servicio;
 
@@ -51,6 +50,7 @@ public class ProductosController {
     @ApiResponse(responseCode = "401", description = "Sin token", content = @Content)
     @ApiResponse(responseCode = "403", description = "Rol sin permiso", content = @Content)
     @ApiResponse(responseCode = "409", description = "El ID ya existe", content = @Content)
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Producto crear(@RequestBody Producto producto) {
@@ -69,6 +69,7 @@ public class ProductosController {
     @ApiResponse(responseCode = "401", description = "Sin token", content = @Content)
     @ApiResponse(responseCode = "403", description = "Rol sin permiso", content = @Content)
     @ApiResponse(responseCode = "404", description = "Producto no encontrado", content = @Content)
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{id}")
     public Producto actualizar(@PathVariable("id") int id, @RequestBody Producto cambios) {
         cambios.setId(id);
@@ -86,6 +87,7 @@ public class ProductosController {
     @ApiResponse(responseCode = "401", description = "Sin token", content = @Content)
     @ApiResponse(responseCode = "403", description = "Rol sin permiso", content = @Content)
     @ApiResponse(responseCode = "404", description = "Producto no encontrado", content = @Content)
+    @SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable("id") int id) {
